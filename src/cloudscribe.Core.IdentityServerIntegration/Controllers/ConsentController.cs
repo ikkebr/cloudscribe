@@ -105,7 +105,7 @@ namespace cloudscribe.Core.IdentityServerIntegration.Mvc
                 ModelState.AddModelError("", "Invalid Selection");
             }
 
-            if (response != null)
+            if (response != null && request != null)
             {
                 // communicate outcome of consent back to identityserver
                 await _interaction.GrantConsentAsync(request, response);
